@@ -1,0 +1,105 @@
+HOW TO EDIT YOUR PORTFOLIO
+==========================
+
+You only ever need to edit ONE file: content.js
+Open it with Notepad (Windows), TextEdit (Mac) or any text editor. Change the
+words between the quote marks, save, then refresh the page in your browser.
+Never delete the quote marks, commas or brackets.
+
+
+WHAT'S IN THIS FOLDER
+---------------------
+index.html   Home page                (don't edit)
+work.html    Work page (list of folders) (don't edit)
+folder.html  One folder's page, used for every folder (don't edit)
+about.html   About page               (don't edit)
+contact.html Contact page             (don't edit)
+style.css    colours, fonts, layout   (don't edit, unless you want to change colours)
+main.js      the animations           (don't edit)
+content.js   YOUR text, links, videos (edit this)
+media/       your video files
+  intro/     clips for the opening animation
+  hero/      the video behind your name
+  previews/  short clips that play when someone hovers a project
+
+The site already contains your hero video, 6 intro clips and 6 projects.
+Your email (faithkadiri89@gmail.com) is set. The social links in content.js are still placeholders.
+
+  intro/     6 clips trimmed to 3 seconds
+  hero/      the showroom video behind your name
+  previews/  4 second clips that play on hover
+  full/      compressed full versions that play in the popup
+
+Tip: for new projects, upload the full video to YouTube and paste its link in
+the "video" field. That keeps this folder small and the site fast.
+
+
+HOW THE PAGES WORK
+------------------
+The site has four separate pages: Home, Work, About and Contact. The menu
+buttons (top right) open the other pages, with a colour wipe between them.
+The opening animation and the hero video are only on Home.
+Home shows a spinning cylinder of "Featured work": the videos marked
+featured: true (8 to 10 works best; the first 8 are used if none are marked). The Work page shows your folders. Each folder opens its own page.
+
+To rename a menu button, change its label under "pages" in content.js.
+To remove a page, delete its line under "pages" (and its .html file).
+
+
+SEE IT ON YOUR COMPUTER
+-----------------------
+Double-click index.html. It opens in your browser.
+To watch the opening animation again, add ?intro to the end of the address
+(for example  index.html?intro ). Normally it plays once per visit.
+
+
+REPLACE THE OPENING CLIPS
+-------------------------
+1. Trim each clip to 2 or 3 seconds, remove the sound, export as MP4 at 720p.
+   Aim for under 1 MB each. Your 2 MB+ clips will shrink a lot when trimmed.
+2. Put them in media/intro/ and change the names in content.js under
+   introClips so they match. 5 to 8 clips works best. Phones show the first 4.
+
+
+REPLACE THE HERO VIDEO
+----------------------
+Put your video in media/hero/ and set heroVideo in content.js to its path.
+Keep it muted, 6 to 10 seconds, 1280x720, under 2 MB. It loops by itself.
+
+
+ADD A VIDEO
+-----------
+In content.js, copy one whole line inside PROJECTS, paste it under the last
+one, and change:
+  folder    the id of a folder from FOLDERS (for example "promotional")
+  title     the name shown on the card
+  section   a small heading inside the folder page, like a Drive subfolder (optional)
+  video     the full video: a Google Drive, YouTube or Vimeo link, or a file
+            path like media/full/my-video.mp4
+            Drive videos must be shared as "Anyone with the link can view".
+  preview   a 3 to 5 second clip that plays on hover (optional). Without it
+            the card shows a coloured tile with a play button.
+  vertical  write  vertical: true   if the video is 9:16 (optional)
+  featured  write  featured: true   to also show it on the Home page (optional)
+
+
+ADD A FOLDER
+------------
+In content.js, copy one line inside FOLDERS, paste it under the last one and
+change id (short, no spaces), title and blurb. Then give your videos that id
+in their "folder" field. The folder's page link is  folder.html?f=ID  and its
+Share button copies that link. After you publish, the link starts with your
+website address.
+
+
+THE HOME PAGE EXTRAS
+--------------------
+At the bottom of content.js there is a block called HOME. It controls the
+sections under the spinning cylinder:
+  stats          the three big numbers (they count your videos, folders and tools)
+  steps          "How a project moves". Change the words or add a step.
+  testimonials   client words. Empty means the section stays hidden. To add one:
+                 { quote: "...", name: "...", role: "..." }
+  faq            the questions and answers. Check every answer is true for you.
+  briefTitle, briefText, location, replyTime   the "Start the brief" box
+The brief form opens an email to the address at the top of content.js.

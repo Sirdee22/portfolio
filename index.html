@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Portfolio</title>
+  <meta name="description" content="Portfolio of an AI video creator: ads, UGC and cinematic films.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23FFE23D' stroke='%2312113A' stroke-width='3'/%3E%3Cpath d='M13 10l9 6-9 6z' fill='%2312113A'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>try{if(sessionStorage.getItem('curtain')==='1'){document.documentElement.classList.add('curtain-in');sessionStorage.removeItem('curtain')}}catch(e){}</script>
+</head>
+<body data-page="home">
+
+  <!-- Opening animation. Built by main.js, removed when it finishes. -->
+  <div id="intro" hidden></div>
+
+  <!-- The menu, footer, video popup and cursor are added by main.js on every page. -->
+  <main>
+    <section class="hero" id="top">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto"></video>
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <h1 class="hero-name" id="heroName">Your Name</h1>
+        <div class="hero-row">
+          <p class="hero-tag" id="heroTag"></p>
+          <a class="btn" href="work.html">See the work</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee"><div class="marquee-track" id="marqueeTrack"></div></div>
+    </div>
+
+    <section class="work reel">
+      <div class="work-head">
+        <h2>Featured work</h2>
+        <a class="btn" href="work.html">See all work</a>
+      </div>
+      <div class="cyl" id="cyl" tabindex="0" aria-label="Featured videos. Drag sideways or use the arrow keys to spin.">
+        <div class="cyl-ring" id="cylRing"></div>
+      </div>
+      <div class="cyl-ctrl">
+        <button class="cyl-btn" id="cylPrev" type="button" aria-label="Previous video">&larr;</button>
+        <span class="cyl-hint">Drag, swipe or use the arrows</span>
+        <button class="cyl-btn" id="cylNext" type="button" aria-label="Next video">&rarr;</button>
+      </div>
+    </section>
+
+    <section class="stats" id="stats" aria-label="At a glance"></section>
+
+    <section class="work work--tight">
+      <div class="work-head"><h2 id="stepsTitle">How a project moves</h2></div>
+      <ol class="steps" id="steps"></ol>
+    </section>
+
+    <section class="work work--tight finder">
+      <div class="work-head"><h2>Find your kind of video</h2></div>
+      <p class="finder-lead">Pick what you are planning and watch only that.</p>
+      <div class="find-chips" id="findChips" role="group" aria-label="Kind of video"></div>
+      <div class="grid" id="findGrid"></div>
+      <p class="finder-more"><a class="btn" id="findMore" href="work.html">Open folder</a></p>
+    </section>
+
+    <section class="work work--tight quotes" id="quotes" hidden>
+      <div class="work-head"><h2>On the record</h2></div>
+      <figure class="quote">
+        <blockquote id="quoteText"></blockquote>
+        <figcaption><strong id="quoteName"></strong> <span id="quoteRole"></span></figcaption>
+      </figure>
+      <div class="cyl-ctrl">
+        <button class="cyl-btn" id="quotePrev" type="button" aria-label="Previous">&larr;</button>
+        <button class="cyl-btn" id="quoteNext" type="button" aria-label="Next">&rarr;</button>
+      </div>
+    </section>
+
+    <section class="work work--tight faq">
+      <div class="work-head"><h2 id="faqTitle">Before you brief me</h2></div>
+      <div id="faqList"></div>
+    </section>
+
+    <section class="contact brief" id="brief">
+      <div class="brief-card">
+        <div class="brief-info">
+          <h2 id="briefTitle">Start the brief.</h2>
+          <p id="briefText"></p>
+          <dl class="brief-facts">
+            <div><dt>Based in</dt><dd id="briefWhere"></dd></div>
+            <div><dt>Reply time</dt><dd id="briefReply"></dd></div>
+            <div><dt>Email</dt><dd><a id="briefMail" href="#"></a></dd></div>
+          </dl>
+        </div>
+        <form class="brief-form" id="briefForm">
+          <div class="brief-row">
+            <label>Your name<input name="name" required autocomplete="name"></label>
+            <label>Your email<input name="email" type="email" required autocomplete="email"></label>
+          </div>
+          <label>Project or subject<input name="subject" placeholder="For example: 30 second ad for my skincare brand"></label>
+          <label>Tell me about the video<textarea name="concept" rows="5" required></textarea></label>
+          <button class="btn" type="submit">Send the brief</button>
+          <p class="brief-note" id="briefNote" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="content.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
